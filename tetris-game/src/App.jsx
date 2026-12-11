@@ -2,15 +2,13 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
-// this is web game
-
-const shapes = [
-  [[1, 1, 1, 1]],
-  [[1, 1], [1, 1]],
-  [[0, 1, 0], [1, 1, 1]],
-  [[1, 0, 0], [1, 1, 1]],
-  [[0, 0, 1], [1, 1, 1]],
-];
+// const shapes = [
+//   [[1, 1, 1, 1]],
+//   [[1, 1], [1, 1]],
+//   [[0, 1, 0], [1, 1, 1]],
+//   [[1, 0, 0], [1, 1, 1]],
+//   [[0, 0, 1], [1, 1, 1]],
+// ];
 
 const randomPiece = () => shapes[Math.floor(Math.random() * shapes.length)];
 
