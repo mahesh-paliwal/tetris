@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
+// this is web game
+
 const shapes = [
   [[1, 1, 1, 1]],
   [[1, 1], [1, 1]],
