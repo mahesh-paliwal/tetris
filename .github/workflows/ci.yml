@@ -1,9 +1,10 @@
+
 name: Tetris CI Pipeline
 
-# When should this workflow run?
 on:
   push:
     branches:
+      - main
       - mpaliwal
 
   pull_request:
@@ -11,36 +12,34 @@ on:
       - main
       - mpaliwal
 
-# Jobs to execute
 jobs:
-  code-quality:
-    name: Code Quality Check
+  quality-check:
+    name: Code Quality and Build
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: tetris-game
+
     steps:
-      # Step 1: Checkout repository
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Install Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: tetris-game/package-lock.json
 
-      # Step 3: Install dependencies
       - name: Install Dependencies
         run: npm ci
 
-      # Step 4: Run ESLint
       - name: Run ESLint
         run: npm run lint
 
-      # Step 5: Check formatting
-      - name: Check Prettier Formatting
+      - name: Check Prettier
         run: npm run format:check
 
-      # Step 6: Build project
-      - name: Build Project
+      - name: Build React Application
         run: npm run build
