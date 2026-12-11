@@ -1,0 +1,46 @@
+name: Tetris CI Pipeline
+
+# When should this workflow run?
+on:
+  push:
+    branches:
+      - mpaliwal
+
+  pull_request:
+    branches:
+      - main
+      - mpaliwal
+
+# Jobs to execute
+jobs:
+  code-quality:
+    name: Code Quality Check
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Step 3: Install dependencies
+      - name: Install Dependencies
+        run: npm ci
+
+      # Step 4: Run ESLint
+      - name: Run ESLint
+        run: npm run lint
+
+      # Step 5: Check formatting
+      - name: Check Prettier Formatting
+        run: npm run format:check
+
+      # Step 6: Build project
+      - name: Build Project
+        run: npm run build
