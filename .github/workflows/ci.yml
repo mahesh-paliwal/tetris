@@ -1,0 +1,45 @@
+
+name: Tetris CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - mpaliwal
+
+  pull_request:
+    branches:
+      - main
+      - mpaliwal
+
+jobs:
+  quality-check:
+    name: Code Quality and Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: tetris-game
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tetris-game/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Check Prettier
+        run: npm run format:check
+
+      - name: Build React Application
+        run: npm run build

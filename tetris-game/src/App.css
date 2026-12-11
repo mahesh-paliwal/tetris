@@ -1,4 +1,3 @@
-
 body {
   background: #111;
   color: white;
@@ -20,7 +19,8 @@ body {
   border: 3px solid white;
 }
 
-.cell, .filled {
+.cell,
+.filled {
   width: 25px;
   height: 25px;
   border: 1px solid #333;
