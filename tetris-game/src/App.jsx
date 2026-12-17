@@ -57,7 +57,18 @@ export default function App() {
           const next = board.map((row) => [...row]);
           piece.forEach((row, y) =>
             row.forEach((cell, x) => {
-              if (cell && ny + y >= 0) next[ny + y][nx + x] = 1;
+              const boardY = pos.y + y;
+              const boardX = pos.x + x;
+
+              if (
+                cell &&
+                boardY >= 0 &&
+                boardY < 20 &&
+                boardX >= 0 &&
+                boardX < 10
+              ) {
+                next[boardY][boardX] = 1;
+              }
             }),
           );
 
